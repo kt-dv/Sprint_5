@@ -1,1 +1,19 @@
-﻿# Sprint 5
+﻿# Sprint 5 - Stellar Burgers
+
+роект содержит UI-тесты веб-приложения Stellar Burgers с использованием Python, pytest и Selenium.
+
+## Структура проекта
+
+- tests/ - автоматизированные тесты.
+- conftest.py - фикстуры pytest.
+- locators.py - локаторы элементов страницы.
+- generators.py - генераторы тестовых email и паролей.
+- requirements.txt - зависимости проекта.
+- .gitignore - файлы и папки, исключённые из Git.
+
+## апуск тестов
+
+ля запуска всех тестов:
+
+pytest -v
+
