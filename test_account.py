@@ -3,6 +3,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from locators import MainPageLocators, AccountLocators, ConstructorLocators
 from config import URL
 
+wait.until(EC.url_contains(ACCOUNT_ENDPOINT))
+wait.until(EC.url_contains(LOGIN_ENDPOINT))
 
 class TestAccount:
 

@@ -5,6 +5,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from locators import MainPageLocators, RegistrationLocators
 from config import URL, EMAIL, PASSWORD
 
+wait.until(EC.url_contains(LOGIN_ENDPOINT))
+assert LOGIN_ENDPOINT in driver.current_url
 
 class TestLogin:
     """Тесты для проверки входа в аккаунт"""
