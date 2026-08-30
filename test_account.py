@@ -9,8 +9,7 @@ class TestAccount:
     def test_account_page_opens(self, driver, wait, login):
         wait.until(EC.element_to_be_clickable(MainPageLocators.ACCOUNT_BUTTON)).click()
         wait.until(EC.url_contains("/account"))
-        logout_button = wait.until(EC.visibility_of_element_located(AccountLocators.LOGOUT_BUTTON))
-        assert logout_button.is_displayed()
+        assert wait.until(EC.visibility_of_element_located(AccountLocators.LOGOUT_BUTTON)).is_displayed()
 
     def test_constructor_from_account(self, driver, wait, login):
         wait.until(EC.element_to_be_clickable(MainPageLocators.ACCOUNT_BUTTON)).click()
@@ -35,16 +34,13 @@ class TestAccount:
         assert "/login" in driver.current_url
 
     def test_constructor_buns_tab(self, driver, wait):
-        buns_tab = wait.until(EC.visibility_of_element_located(ConstructorLocators.BUNS_TAB))
-        buns_tab.click()
-        assert buns_tab.is_displayed()
+       wait.until(EC.element_to_be_clickable(ConstructorLocators.BUNS_TAB)).click()
+       assert wait.until(EC.visibility_of_element_located(ConstructorLocators.BUNS_TAB)).is_displayed()
 
     def test_constructor_sauces_tab(self, driver, wait):
-        sauces_tab = wait.until(EC.visibility_of_element_located(ConstructorLocators.SAUCES_TAB))
-        sauces_tab.click()
-        assert sauces_tab.is_displayed()
+        wait.until(EC.element_to_be_clickable(ConstructorLocators.SAUCES_TAB)).click()
+        assert wait.until(EC.visibility_of_element_located(ConstructorLocators.SAUCES_TAB)).is_displayed()
 
     def test_constructor_fillings_tab(self, driver, wait):
-        fillings_tab = wait.until(EC.visibility_of_element_located(ConstructorLocators.FILLINGS_TAB))
-        fillings_tab.click()
-        assert fillings_tab.is_displayed()
+        wait.until(EC.element_to_be_clickable(ConstructorLocators.FILLINGS_TAB)).click()
+        assert wait.until(EC.visibility_of_element_located(ConstructorLocators.FILLINGS_TAB)).is_displayed()
