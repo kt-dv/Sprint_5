@@ -39,6 +39,9 @@ class RegistrationLocators:
         "//a[text()='Восстановить пароль']"
     )
 
+      # Ссылка «Войти» на страницах регистрации и восстановления пароля
+    LOGIN_LINK = (By.XPATH, "//a[text()='Войти']")
+
 
 class MainPageLocators:
     # «Личный Кабинет»
