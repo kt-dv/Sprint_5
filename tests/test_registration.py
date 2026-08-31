@@ -2,7 +2,7 @@ import pytest
 from selenium.webdriver.support import expected_conditions as EC
 
 from locators import RegistrationLocators, MainPageLocators
-from config import URL
+from config import Urls, TestData
 from generators import generate_email, generate_password
 
 
