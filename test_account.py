@@ -30,4 +30,4 @@ class TestAccount:
         wait.until(EC.url_contains(Urls.ACCOUNT_ENDPOINT))
         wait.until(EC.element_to_be_clickable(AccountLocators.LOGOUT_BUTTON)).click()
         wait.until(EC.url_contains(Urls.LOGIN_ENDPOINT))
-        assert Urls.LOGIN_ENDPOINT in driver.current_url
+        assert Urls.LOGIN_ENDPOINT in driver.current_urlп

@@ -1,5 +1,7 @@
 import pytest
+from selenium.webdriver.chrome.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
 from locators import MainPageLocators, RegistrationLocators
 from config import Urls, TestData
 
@@ -7,7 +9,7 @@ from config import Urls, TestData
 class TestLogin:
     """Тесты для проверки входа в аккаунт"""
 
-    def test_login_from_main_page(self, driver, wait):
+    def test_login_from_main_page(self, driver: WebDriver, wait: WebDriverWait):
         """Тест: вход через кнопку «Войти в аккаунт» на главной странице"""
         driver.get(Urls.BASE_URL)
 
@@ -18,7 +20,7 @@ class TestLogin:
 
         assert wait.until(EC.visibility_of_element_located(MainPageLocators.ACCOUNT_BUTTON)).is_displayed()
 
-    def test_account_redirects_to_login(self, driver, wait):
+    def test_account_redirects_to_login(self, driver: WebDriver, wait: WebDriverWait):
         """Тест: переход по кнопке «Личный кабинет» перенаправляет на страницу входа"""
         driver.get(Urls.BASE_URL)
 
@@ -26,7 +28,7 @@ class TestLogin:
         wait.until(EC.url_contains(Urls.LOGIN_ENDPOINT))
         assert Urls.LOGIN_ENDPOINT in driver.current_url
 
-    def test_login_from_registration_page(self, driver, wait):
+    def test_login_from_registration_page(self, driver: WebDriver, wait: WebDriverWait):
         """Тест: вход через кнопку «Войти» на странице регистрации"""
         driver.get(Urls.BASE_URL)
 
@@ -40,7 +42,7 @@ class TestLogin:
 
         assert wait.until(EC.visibility_of_element_located(MainPageLocators.ACCOUNT_BUTTON)).is_displayed()
 
-    def test_login_from_password_recovery_page(self, driver, wait):
+    def test_login_from_password_recovery_page(self, driver: WebDriver, wait: WebDriverWait):
         """Тест: вход через кнопку «Войти» на странице восстановления пароля"""
         driver.get(Urls.BASE_URL)
 
